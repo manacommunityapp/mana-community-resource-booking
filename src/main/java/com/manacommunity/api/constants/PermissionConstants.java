@@ -87,6 +87,16 @@ public final class PermissionConstants {
     public static final String VIEW_AMENITIES    = "View Amenities";
     public static final String BOOK_AMENITY      = "Book Amenity";
     public static final String MANAGE_AMENITIES  = "Manage Amenities";
+    public static final String VIEW_RESOURCE_BOOKING = "View Resource Booking";
+    public static final String MANAGE_RESOURCES  = "Manage Resources";
+    public static final String MANAGE_RESOURCE_CATEGORIES = "Manage Resource Categories";
+    public static final String MANAGE_BOOKING_RULES = "Manage Booking Rules";
+    public static final String MANAGE_PRICING   = "Manage Pricing";
+    public static final String MANAGE_MAINTENANCE = "Manage Maintenance";
+    public static final String APPROVE_BOOKINGS = "Approve Bookings";
+    public static final String VIEW_BOOKING_ANALYTICS = "View Booking Analytics";
+    public static final String MANAGE_COUPONS   = "Manage Coupons";
+    public static final String MANAGE_WORKFLOWS = "Manage Workflows";
 
     // ──── NOTICE BOARD ───────────────────────────────────────────────
     public static final String VIEW_NOTICES   = "View Notices";
@@ -151,7 +161,10 @@ public final class PermissionConstants {
                     ALL_SPORTS_PERMISSIONS,
                     List.of(VIEW_MARKETPLACE, CREATE_LISTING, DELETE_LISTING, MANAGE_MARKETPLACE),
                     List.of(VIEW_VISITORS, CREATE_VISITOR_PASS, MANAGE_GATE),
-                    List.of(VIEW_AMENITIES, BOOK_AMENITY, MANAGE_AMENITIES),
+                    List.of(VIEW_AMENITIES, BOOK_AMENITY, MANAGE_AMENITIES,
+                            VIEW_RESOURCE_BOOKING, MANAGE_RESOURCES, MANAGE_RESOURCE_CATEGORIES,
+                            MANAGE_BOOKING_RULES, MANAGE_PRICING, MANAGE_MAINTENANCE,
+                            APPROVE_BOOKINGS, VIEW_BOOKING_ANALYTICS, MANAGE_COUPONS, MANAGE_WORKFLOWS),
                     List.of(VIEW_NOTICES, CREATE_NOTICE, DELETE_NOTICE),
                     List.of(VIEW_TICKETS, CREATE_TICKET, MANAGE_TICKETS),
                     List.of(VIEW_POLLS, CREATE_POLL, VOTE_POLL),
@@ -167,7 +180,10 @@ public final class PermissionConstants {
                     ALL_SPORTS_PERMISSIONS,
                     List.of(VIEW_MARKETPLACE, CREATE_LISTING, DELETE_LISTING, MANAGE_MARKETPLACE),
                     List.of(VIEW_VISITORS, CREATE_VISITOR_PASS, MANAGE_GATE),
-                    List.of(VIEW_AMENITIES, BOOK_AMENITY, MANAGE_AMENITIES),
+                    List.of(VIEW_AMENITIES, BOOK_AMENITY, MANAGE_AMENITIES,
+                            VIEW_RESOURCE_BOOKING, MANAGE_RESOURCES, MANAGE_RESOURCE_CATEGORIES,
+                            MANAGE_BOOKING_RULES, MANAGE_PRICING, MANAGE_MAINTENANCE,
+                            APPROVE_BOOKINGS, VIEW_BOOKING_ANALYTICS, MANAGE_COUPONS, MANAGE_WORKFLOWS),
                     List.of(VIEW_NOTICES, CREATE_NOTICE, DELETE_NOTICE),
                     List.of(VIEW_TICKETS, CREATE_TICKET, MANAGE_TICKETS),
                     List.of(VIEW_POLLS, CREATE_POLL, VOTE_POLL),
@@ -201,7 +217,7 @@ public final class PermissionConstants {
             VIEW_EVENT_REGISTRATIONS, VIEW_AUCTION_RESULTS,
             VIEW_MARKETPLACE,
             VIEW_VISITORS, CREATE_VISITOR_PASS,
-            VIEW_AMENITIES, BOOK_AMENITY,
+            VIEW_AMENITIES, BOOK_AMENITY, VIEW_RESOURCE_BOOKING,
             VIEW_NOTICES,
             VIEW_TICKETS, CREATE_TICKET,
             VIEW_POLLS, VOTE_POLL,
