@@ -36,6 +36,14 @@ public class ResourceCategoryService {
         return toResponse(category);
     }
 
+    @Transactional(readOnly = true)
+    public void verifyCategoryCommunity(Long id, AppUser actor) {
+        ResourceCategory category = categoryRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Resource category not found: " + id));
+        com.manacommunity.api.booking.security.BookingTenantSupport.verifySameCommunity(
+                actor, category.getCommunity(), "ResourceCategory");
+    }
+
     @Transactional
     public ResourceCategoryResponse createCategory(ResourceCategoryRequest req, Community community, AppUser user) {
         ResourceCategory category = ResourceCategory.builder()

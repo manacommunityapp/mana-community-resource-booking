@@ -1,6 +1,7 @@
 package com.manacommunity.api.booking.service;
 
 import com.manacommunity.common.enums.*;
+import com.manacommunity.common.user.model.AppUser;
 import com.manacommunity.api.booking.dto.*;
 import com.manacommunity.api.booking.entity.ApprovalWorkflow;
 import com.manacommunity.api.booking.entity.BusinessRule;
@@ -72,6 +73,14 @@ public class BookingRuleService {
         return toRuleResponse(ruleRepo.save(rule));
     }
 
+    @Transactional(readOnly = true)
+    public void verifyRuleCommunity(Long id, AppUser actor) {
+        BusinessRule rule = ruleRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Rule not found: " + id));
+        com.manacommunity.api.booking.security.BookingTenantSupport.verifySameCommunity(
+                actor, rule.getCommunity(), "BusinessRule");
+    }
+
     @Transactional
     public BusinessRuleResponse updateRule(Long id, BusinessRuleRequest req) {
         BusinessRule rule = ruleRepo.findById(id)
@@ -134,6 +143,14 @@ public class BookingRuleService {
         if (req.getEndTime() != null) rule.setEndTime(LocalTime.parse(req.getEndTime()));
 
         return toPricingResponse(pricingRepo.save(rule));
+    }
+
+    @Transactional(readOnly = true)
+    public void verifyPricingRuleCommunity(Long id, AppUser actor) {
+        PricingRule rule = pricingRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Pricing rule not found: " + id));
+        com.manacommunity.api.booking.security.BookingTenantSupport.verifySameCommunity(
+                actor, rule.getCommunity(), "PricingRule");
     }
 
     @Transactional

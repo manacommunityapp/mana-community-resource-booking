@@ -49,6 +49,14 @@ public class ResourceService {
         return toResponse(resource);
     }
 
+    @Transactional(readOnly = true)
+    public void verifyResourceCommunity(Long id, AppUser actor) {
+        Resource resource = resourceRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Resource not found: " + id));
+        com.manacommunity.api.booking.security.BookingTenantSupport.verifySameCommunity(
+                actor, resource.getCommunity(), "Resource");
+    }
+
     @Transactional
     public ResourceResponse createResource(ResourceRequest req, Community community, AppUser user) {
         ResourceCategory category = categoryRepo.findById(req.getCategoryId())
