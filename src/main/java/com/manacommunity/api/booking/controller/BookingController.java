@@ -53,7 +53,8 @@ public class BookingController {
     public ResponseEntity<ResourceCategoryResponse> getCategory(
             @PathVariable Long id,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        categoryService.verifyCategoryCommunity(id, actor);
         return ResponseEntity.ok(categoryService.getCategory(id));
     }
 
@@ -73,7 +74,8 @@ public class BookingController {
             @PathVariable Long id,
             @Valid @RequestBody ResourceCategoryRequest request,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        categoryService.verifyCategoryCommunity(id, actor);
         return ResponseEntity.ok(categoryService.updateCategory(id, request));
     }
 
@@ -82,7 +84,8 @@ public class BookingController {
     public ResponseEntity<Void> deleteCategory(
             @PathVariable Long id,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        categoryService.verifyCategoryCommunity(id, actor);
         categoryService.deleteCategory(id);
         return ResponseEntity.noContent().build();
     }
@@ -105,7 +108,8 @@ public class BookingController {
     public ResponseEntity<ResourceResponse> getResource(
             @PathVariable Long id,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        resourceService.verifyResourceCommunity(id, actor);
         return ResponseEntity.ok(resourceService.getResource(id));
     }
 
@@ -125,7 +129,8 @@ public class BookingController {
             @PathVariable Long id,
             @Valid @RequestBody ResourceRequest request,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        resourceService.verifyResourceCommunity(id, actor);
         return ResponseEntity.ok(resourceService.updateResource(id, request));
     }
 
@@ -134,7 +139,8 @@ public class BookingController {
     public ResponseEntity<Void> deleteResource(
             @PathVariable Long id,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        resourceService.verifyResourceCommunity(id, actor);
         resourceService.deleteResource(id);
         return ResponseEntity.noContent().build();
     }
@@ -147,7 +153,8 @@ public class BookingController {
             @PathVariable Long resourceId,
             @RequestParam String date,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        resourceService.verifyResourceCommunity(resourceId, actor);
         return ResponseEntity.ok(bookingService.generateSlots(resourceId, LocalDate.parse(date)));
     }
 
@@ -157,7 +164,8 @@ public class BookingController {
             @PathVariable Long resourceId,
             @RequestParam String date,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        resourceService.verifyResourceCommunity(resourceId, actor);
         return ResponseEntity.ok(bookingService.getBookingsByResource(resourceId, LocalDate.parse(date)));
     }
 
@@ -215,7 +223,8 @@ public class BookingController {
     public ResponseEntity<ResourceBookingResponse> getBooking(
             @PathVariable Long id,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        bookingService.verifyBookingAccess(id, actor, true);
         return ResponseEntity.ok(bookingService.getBooking(id));
     }
 
@@ -226,6 +235,7 @@ public class BookingController {
             @RequestBody Map<String, String> body,
             @AuthenticationPrincipal UserPrincipal principal) {
         AppUser user = loggedInUserService.resolve(principal);
+        bookingService.verifyBookingAccess(id, user, false);
         String reason = body.getOrDefault("reason", null);
         return ResponseEntity.ok(bookingService.cancelBooking(id, user.getId(), reason));
     }
@@ -237,6 +247,7 @@ public class BookingController {
             @RequestBody Map<String, String> body,
             @AuthenticationPrincipal UserPrincipal principal) {
         AppUser user = loggedInUserService.resolve(principal);
+        bookingService.verifyBookingAccess(id, user, false);
         String comments = body.getOrDefault("comments", null);
         return ResponseEntity.ok(bookingService.approveBooking(id, user, comments));
     }
@@ -248,6 +259,7 @@ public class BookingController {
             @RequestBody Map<String, String> body,
             @AuthenticationPrincipal UserPrincipal principal) {
         AppUser user = loggedInUserService.resolve(principal);
+        bookingService.verifyBookingAccess(id, user, false);
         String comments = body.getOrDefault("comments", null);
         return ResponseEntity.ok(bookingService.rejectBooking(id, user, comments));
     }
@@ -257,7 +269,8 @@ public class BookingController {
     public ResponseEntity<ResourceBookingResponse> checkIn(
             @PathVariable Long id,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        bookingService.verifyBookingAccess(id, actor, false);
         return ResponseEntity.ok(bookingService.checkIn(id));
     }
 
@@ -266,7 +279,8 @@ public class BookingController {
     public ResponseEntity<ResourceBookingResponse> checkOut(
             @PathVariable Long id,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        bookingService.verifyBookingAccess(id, actor, false);
         return ResponseEntity.ok(bookingService.checkOut(id));
     }
 
@@ -277,6 +291,7 @@ public class BookingController {
             @RequestBody Map<String, Object> body,
             @AuthenticationPrincipal UserPrincipal principal) {
         AppUser user = loggedInUserService.resolve(principal);
+        bookingService.verifyBookingAccess(id, user, false);
         Integer rating = (Integer) body.get("rating");
         String comment = (String) body.get("comment");
         return ResponseEntity.ok(bookingService.rateBooking(id, user.getId(), rating, comment));
@@ -288,7 +303,8 @@ public class BookingController {
             @PathVariable Long id,
             @RequestBody(required = false) Map<String, Object> body,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        bookingService.verifyBookingAccess(id, actor, false);
         java.math.BigDecimal penaltyAmount = null;
         String reason = null;
         if (body != null) {
@@ -360,7 +376,8 @@ public class BookingController {
             @PathVariable Long id,
             @Valid @RequestBody BusinessRuleRequest request,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        ruleService.verifyRuleCommunity(id, actor);
         return ResponseEntity.ok(ruleService.updateRule(id, request));
     }
 
@@ -369,7 +386,8 @@ public class BookingController {
     public ResponseEntity<Void> deleteRule(
             @PathVariable Long id,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        ruleService.verifyRuleCommunity(id, actor);
         ruleService.deleteRule(id);
         return ResponseEntity.noContent().build();
     }
@@ -402,7 +420,8 @@ public class BookingController {
             @PathVariable Long id,
             @Valid @RequestBody PricingRuleRequest request,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        ruleService.verifyPricingRuleCommunity(id, actor);
         return ResponseEntity.ok(ruleService.updatePricingRule(id, request));
     }
 
@@ -411,7 +430,8 @@ public class BookingController {
     public ResponseEntity<Void> deletePricingRule(
             @PathVariable Long id,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        ruleService.verifyPricingRuleCommunity(id, actor);
         ruleService.deletePricingRule(id);
         return ResponseEntity.noContent().build();
     }
@@ -456,7 +476,8 @@ public class BookingController {
             @PathVariable Long id,
             @Valid @RequestBody MaintenanceRequest request,
             @AuthenticationPrincipal UserPrincipal principal) {
-        loggedInUserService.resolve(principal);
+        AppUser actor = loggedInUserService.resolve(principal);
+        maintenanceService.verifyMaintenanceCommunity(id, actor);
         return ResponseEntity.ok(maintenanceService.updateMaintenance(id, request));
     }
 

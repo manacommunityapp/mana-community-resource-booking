@@ -293,6 +293,20 @@ public class ResourceBookingService {
         return toResponse(booking);
     }
 
+    @Transactional(readOnly = true)
+    public void verifyBookingAccess(Long id, AppUser actor, boolean requireOwnerOrManager) {
+        ResourceBooking booking = bookingRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Booking not found: " + id));
+        com.manacommunity.api.booking.security.BookingTenantSupport.verifySameCommunity(
+                actor, booking.getCommunity(), "ResourceBooking");
+        if (requireOwnerOrManager && !com.manacommunity.api.booking.security.BookingTenantSupport.isCommunityManager(actor)) {
+            if (booking.getBookedBy() == null || !booking.getBookedBy().getId().equals(actor.getId())) {
+                throw new com.manacommunity.common.exception.UnauthorizedActionException(
+                        "Access denied: booking belongs to another resident");
+            }
+        }
+    }
+
     // ── Cancel & Tiered Refund ──────────────────────────────────────
 
     @Transactional

@@ -75,6 +75,14 @@ public class MaintenanceService {
         return toResponse(maintenanceRepo.save(maintenance));
     }
 
+    @Transactional(readOnly = true)
+    public void verifyMaintenanceCommunity(Long id, AppUser actor) {
+        ResourceMaintenance maintenance = maintenanceRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Maintenance record not found: " + id));
+        com.manacommunity.api.booking.security.BookingTenantSupport.verifySameCommunity(
+                actor, maintenance.getCommunity(), "ResourceMaintenance");
+    }
+
     @Transactional
     public MaintenanceResponse updateMaintenance(Long id, MaintenanceRequest req) {
         ResourceMaintenance maintenance = maintenanceRepo.findById(id)
